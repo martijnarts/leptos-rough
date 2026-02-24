@@ -1,0 +1,13 @@
+[package]
+name = "leptos-rough"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Sketchy/hand-drawn SVG rendering components for Leptos"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/martijnarts/leptos-rough"
+
+[dependencies]
+leptos = ">=0.8.3"
+rand = { version = "0.8", features = ["small_rng"] }
+getrandom = { version = "0.2", features = ["js"] }
