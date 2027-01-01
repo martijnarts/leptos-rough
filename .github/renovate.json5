@@ -1,4 +1,20 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: ["github>aonyx-rs/renovate-config"],
+  // The shared config assigns and requests reviews from the Aonyx maintainers.
+  assignees: [],
+  reviewers: [],
+  packageRules: [
+    {
+      description: "Mend adds a rule before this config that holds every update for approval on the Dependency Dashboard. Later rules win, so this one lets Renovate open the PRs itself.",
+      matchPackageNames: ["*"],
+      dependencyDashboardApproval: false,
+    },
+    {
+      description: "rand pulls in getrandom, and the getrandom feature for wasm must match that version, so update them together.",
+      matchManagers: ["cargo"],
+      matchPackageNames: ["rand", "getrandom"],
+      groupName: "rand",
+    },
+  ],
 }
